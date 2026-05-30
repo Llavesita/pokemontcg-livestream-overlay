@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  --animate-diagonal-pan: diagonal-pan 4s linear infinite;
+  --animate-shake: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+/* Global antialiasing and layout smoothing */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeQuality;
+  text-shadow: rgba(0, 0, 0, 0.01) 0 0 1px;
+  @apply bg-gray-900 m-0 p-0;
+}
+
+
+img, svg, video, canvas {
+  /* High quality image rendering */
+  image-rendering: high-quality;
+  /* Sub-pixel rendering during scaling */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+@keyframes diagonal-pan {
+  from { transform: translate(0, 0); }
+  to { transform: translate(20px, 20px); }
+}
+
+@keyframes shake {
+  10%, 90% { transform: translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+  40%, 60% { transform: translate3d(4px, 0, 0); }
+}
